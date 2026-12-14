@@ -83,7 +83,7 @@
         <p id="login-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
         <button type="submit" class="w-full py-2.5 rounded-xl kmutt-orange text-white text-sm font-semibold hover:opacity-90 transition shadow-md shadow-orange-500/20 flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
-          <span>เข้าสู่ระบบ</span>
+          <span>Sign In (เข้าสู่ระบบ)</span>
         </button>
         <div class="pt-3 border-t border-slate-100 space-y-2 text-center">
           <p class="text-[11px] text-slate-500">ยังไม่มีบัญชีผู้ใช้งาน? ต้องสมัครสมาชิกก่อนจึงจะเข้าสู่ระบบได้</p>
@@ -136,10 +136,16 @@
       </div>
       <span id="mobile-app-title" class="text-sm font-bold text-slate-900 truncate">ระบบทะเบียนครุภัณฑ์ห้องประชุมส่วนกลาง มจธ.</span>
     </div>
-    <button type="button" id="btn-mobile-scan-quick" class="px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium flex items-center gap-1 shrink-0">
-      <i data-lucide="scan-line" class="w-3.5 h-3.5 text-orange-400"></i>
-      <span>สแกน</span>
-    </button>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" id="btn-mobile-scan-quick" class="px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium flex items-center gap-1 shrink-0">
+        <i data-lucide="scan-line" class="w-3.5 h-3.5 text-orange-400"></i>
+        <span>สแกน</span>
+      </button>
+      <button type="button" id="btn-mobile-logout" title="ออกจากระบบ (Sign Out)" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-xs font-semibold flex items-center gap-1 shrink-0 transition">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
   </header>
 
   <div class="flex-1 flex flex-col lg:flex-row relative">
@@ -217,7 +223,7 @@
             <div id="current-user-name" class="text-xs font-bold text-slate-900 truncate">ผู้ใช้งาน</div>
             <div id="current-user-role-badge" class="text-[10px] font-semibold text-orange-600">ระดับสิทธิ์</div>
           </div>
-          <button type="button" id="btn-logout" title="ออกจากระบบ" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-[11px] font-semibold shrink-0 transition">ออก</button>
+          <button type="button" id="btn-logout" title="ออกจากระบบ (Sign Out)" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-[11px] font-semibold shrink-0 flex items-center gap-1 transition"><i data-lucide="log-out" class="w-3 h-3"></i><span>Sign Out</span></button>
         </div>
         <button type="button" id="btn-online-sync" class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-medium flex items-center gap-2 transition">
           <span id="online-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
@@ -391,6 +397,10 @@
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>เพิ่มห้อง</span>
             </button>
+            <button type="button" id="btn-open-move-room" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 text-xs font-semibold flex items-center gap-1 transition">
+              <i data-lucide="arrow-right-left" class="w-3.5 h-3.5"></i>
+              <span>ย้ายห้องประชุม</span>
+            </button>
             <button type="button" id="btn-open-del-room" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold flex items-center gap-1 transition">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               <span>ลบห้องนี้</span>
@@ -455,6 +465,20 @@
             </button>
             <div id="room-count-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">0 รายการ</div>
           </div>
+        </div>
+
+        <div id="selected-room-headings-section" class="hidden pt-3 border-t border-slate-100 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="list-plus" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span>หัวข้อหลักประจำห้อง</span>
+            </span>
+            <button type="button" id="btn-open-add-room-heading" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold flex items-center gap-1 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>เพิ่มหัวข้อหลัก</span>
+            </button>
+          </div>
+          <div id="selected-room-headings-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -969,6 +993,37 @@
     </div>
   </div>
 
+  <!-- Modal: Add Room Main Heading -->
+  <div id="add-room-heading-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">เพิ่มหัวข้อหลักประจำห้อง</h3>
+        <button type="button" id="btn-close-room-heading-modal" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-preset-label="รายชื่อผู้ดูแล" class="room-heading-preset px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold transition">+ รายชื่อผู้ดูแล</button>
+        <button type="button" data-preset-label="เบอร์ติดต่อ" class="room-heading-preset px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">+ เบอร์ติดต่อ</button>
+        <button type="button" data-preset-label="ความจุห้องประชุม" class="room-heading-preset px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">+ ความจุห้องประชุม</button>
+      </div>
+      <form id="add-room-heading-form" class="space-y-3">
+        <div>
+          <label for="room-heading-label" class="block text-xs font-medium text-slate-700 mb-1">ชื่อหัวข้อหลัก</label>
+          <input id="room-heading-label" type="text" required placeholder="เช่น รายชื่อผู้ดูแล, เบอร์ติดต่อ, หมายเหตุห้อง" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label for="room-heading-value" class="block text-xs font-medium text-slate-700 mb-1">รายละเอียด / ข้อมูล</label>
+          <textarea id="room-heading-value" rows="2" placeholder="ระบุข้อมูลของหัวข้อหลักนี้..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-room-heading-modal" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">ยกเลิก</button>
+          <button type="submit" class="px-4 py-2 rounded-xl kmutt-orange text-white text-sm font-semibold flex items-center gap-1.5"><i data-lucide="save" class="w-4 h-4"></i><span>บันทึกข้อมูล</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Universal Action Confirmation -->
   <div id="action-confirm-modal" class="fixed inset-0 z-[110] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
@@ -1006,6 +1061,29 @@
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" id="btn-cancel-add-building" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">ยกเลิก</button>
           <button type="submit" class="px-4 py-2 rounded-xl kmutt-orange text-white text-sm font-semibold flex items-center gap-1.5"><i data-lucide="save" class="w-4 h-4"></i><span>บันทึกข้อมูล</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Move Sub-Room to Another Building -->
+  <div id="move-room-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">ย้ายห้องประชุมย่อยไปอาคารอื่น</h3>
+        <button type="button" id="btn-close-move-room-modal" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="move-room-info" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+      <form id="move-room-form" class="space-y-3">
+        <div>
+          <label for="move-room-target-building" class="block text-xs font-medium text-slate-700 mb-1">เลือกอาคารหลักปลายทาง</label>
+          <select id="move-room-target-building" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-move-room-modal" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">ยกเลิก</button>
+          <button type="submit" class="px-4 py-2 rounded-xl kmutt-orange text-white text-sm font-semibold flex items-center gap-1.5"><i data-lucide="arrow-right-left" class="w-4 h-4"></i><span>ยืนยันย้ายห้องประชุม</span></button>
         </div>
       </form>
     </div>
@@ -1720,6 +1798,8 @@
         document.getElementById('selected-room-title').textContent = 'กรุณาเลือกอาคารหลัก';
         document.getElementById('selected-room-meta').textContent = 'เลือกอาคารหลักด้านบนก่อน จากนั้นจึงเลือกห้องประชุมย่อยภายใต้ตัวอาคาร';
         document.getElementById('room-count-badge').textContent = '0 รายการ';
+        const rhSec = document.getElementById('selected-room-headings-section');
+        if (rhSec) rhSec.classList.add('hidden');
         document.getElementById('selected-room-photo-img').classList.add('hidden');
         document.getElementById('selected-room-photo-placeholder').classList.remove('hidden');
         document.getElementById('assets-tbody').innerHTML = '<div class="px-4 py-10 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">กรุณาเลือกอาคารหลักด้านบนเพื่อดูห้องประชุมย่อยและรายการครุภัณฑ์</div>';
@@ -1739,6 +1819,8 @@
         document.getElementById('selected-room-title').textContent = state.selectedBuilding;
         document.getElementById('selected-room-meta').textContent = 'ยังไม่มีห้องประชุมในอาคารนี้';
         document.getElementById('room-count-badge').textContent = '0 รายการ';
+        const rhSec = document.getElementById('selected-room-headings-section');
+        if (rhSec) rhSec.classList.add('hidden');
         document.getElementById('selected-room-photo-img').classList.add('hidden');
         document.getElementById('selected-room-photo-placeholder').classList.remove('hidden');
         document.getElementById('assets-tbody').innerHTML = '<div class="px-4 py-10 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">ยังไม่มีห้องประชุมในอาคารนี้</div>';
@@ -1757,6 +1839,8 @@
         document.getElementById('selected-room-title').textContent = 'กรุณาเลือกห้องประชุมย่อย';
         document.getElementById('selected-room-meta').textContent = `${state.selectedBuilding} • เลือกห้องประชุมย่อยด้านบนเพื่อแสดงข้อมูลและรายการครุภัณฑ์`;
         document.getElementById('room-count-badge').textContent = '0 รายการ';
+        const rhSec = document.getElementById('selected-room-headings-section');
+        if (rhSec) rhSec.classList.add('hidden');
         const rImg = document.getElementById('selected-room-photo-img');
         const rPh = document.getElementById('selected-room-photo-placeholder');
         const rBtn = document.getElementById('btn-selected-room-photo');
@@ -1773,6 +1857,7 @@
       const meta = state.rooms[state.selectedRoom];
       document.getElementById('selected-room-title').textContent = meta.name;
       document.getElementById('selected-room-meta').textContent = `${meta.building} • ${meta.floor}`;
+      renderRoomHeadingsSection();
       const rImg = document.getElementById('selected-room-photo-img');
       const rPh = document.getElementById('selected-room-photo-placeholder');
       const rBtn = document.getElementById('btn-selected-room-photo');
@@ -1893,6 +1978,95 @@
       }
       lucide.createIcons();
     }
+
+    function renderRoomHeadingsSection() {
+      const sec = document.getElementById('selected-room-headings-section');
+      const listEl = document.getElementById('selected-room-headings-list');
+      const addBtn = document.getElementById('btn-open-add-room-heading');
+      if (!sec || !listEl) return;
+      const roomObj = state.rooms[state.selectedRoom];
+      if (!roomObj) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      const canEdit = state.currentUser && state.currentUser.roleLevel >= 2;
+      if (addBtn) addBtn.classList.toggle('hidden', !canEdit);
+      const fields = Array.isArray(roomObj.custom_fields) ? roomObj.custom_fields : [];
+      if (fields.length === 0) {
+        listEl.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 text-xs text-slate-400 py-2">ยังไม่มีหัวข้อหลักประจำห้อง (กด "+ เพิ่มหัวข้อหลัก" เพื่อเพิ่มข้อมูล เช่น รายชื่อผู้ดูแล)</div>';
+      } else {
+        listEl.innerHTML = fields.map((cf, idx) => `
+          <div class="p-3 rounded-xl border border-indigo-100 bg-indigo-50/40 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-indigo-900 truncate">${cf.label}</div>
+              <div class="text-xs text-slate-700 mt-0.5 whitespace-pre-line break-words">${cf.value || '-'}</div>
+            </div>
+            ${canEdit ? `<button type="button" data-del-rh-idx="${idx}" class="btn-del-room-heading px-2 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-[11px] font-semibold shrink-0 transition">ลบ</button>` : ''}
+          </div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('btn-open-add-room-heading').addEventListener('click', () => {
+      if (!state.selectedRoom || !state.rooms[state.selectedRoom]) {
+        showToast('กรุณาเลือกห้องประชุมย่อยก่อน');
+        return;
+      }
+      document.getElementById('add-room-heading-form').reset();
+      document.getElementById('add-room-heading-modal').classList.remove('hidden');
+      lucide.createIcons();
+    });
+    document.getElementById('btn-close-room-heading-modal').addEventListener('click', () => document.getElementById('add-room-heading-modal').classList.add('hidden'));
+    document.getElementById('btn-cancel-room-heading-modal').addEventListener('click', () => document.getElementById('add-room-heading-modal').classList.add('hidden'));
+    document.querySelectorAll('.room-heading-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('room-heading-label').value = btn.dataset.presetLabel || '';
+        document.getElementById('room-heading-value').focus();
+      });
+    });
+    document.getElementById('add-room-heading-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const roomObj = state.rooms[state.selectedRoom];
+      if (!roomObj) return;
+      const label = document.getElementById('room-heading-label').value.trim();
+      const value = document.getElementById('room-heading-value').value.trim();
+      if (!label) return;
+      openActionConfirm({
+        title: 'ยืนยันการเพิ่มหัวข้อหลักประจำห้อง',
+        message: `ต้องการเพิ่มหัวข้อหลัก "${label}" ในห้อง ${state.selectedRoom} ใช่หรือไม่?`,
+        confirmText: 'ยืนยันเพิ่มหัวข้อ',
+        onConfirm: () => {
+          if (!Array.isArray(roomObj.custom_fields)) roomObj.custom_fields = [];
+          roomObj.custom_fields.push({ label, value });
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          document.getElementById('add-room-heading-modal').classList.add('hidden');
+          e.target.reset();
+          renderRoomHeadingsSection();
+          showToast('เพิ่มหัวข้อหลัก "' + label + '" เรียบร้อยแล้ว');
+        }
+      });
+    });
+    document.getElementById('selected-room-headings-list').addEventListener('click', e => {
+      const delBtn = e.target.closest('.btn-del-room-heading');
+      if (!delBtn) return;
+      const idx = parseInt(delBtn.dataset.delRhIdx, 10);
+      const roomObj = state.rooms[state.selectedRoom];
+      if (!roomObj || !Array.isArray(roomObj.custom_fields) || !roomObj.custom_fields[idx]) return;
+      const target = roomObj.custom_fields[idx];
+      openActionConfirm({
+        title: 'ยืนยันการลบหัวข้อหลักประจำห้อง',
+        message: `ต้องการลบหัวข้อหลัก "${target.label}" ออกจากห้อง ${state.selectedRoom} ใช่หรือไม่?`,
+        confirmText: 'ยืนยันลบหัวข้อ',
+        isDanger: true,
+        onConfirm: () => {
+          roomObj.custom_fields.splice(idx, 1);
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          renderRoomHeadingsSection();
+          showToast('ลบหัวข้อหลัก "' + target.label + '" เรียบร้อยแล้ว');
+        }
+      });
+    });
 
     function generateFakeQRSVG(seedStr) {
       let cells = '';
@@ -2143,19 +2317,27 @@
       }
       try {
         addCameraStream = await getRearCameraStream(addCameraFacing);
+        const camBox = document.getElementById('add-camera-box');
         const video = document.getElementById('add-camera-video');
+        camBox.classList.remove('hidden');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        video.muted = true;
         video.srcObject = addCameraStream;
         await video.play().catch(() => {});
-        document.getElementById('add-camera-box').classList.remove('hidden');
         document.getElementById('add-camera-btn-label').textContent = 'ปิดกล้อง';
         document.getElementById('add-camera-status').textContent = 'กำลังส่องหา QR / Barcode...';
         addScanTimer = setInterval(async () => {
           if (video.readyState < 2 || !video.videoWidth) return;
           const raw = await decodeCodeFromSource(video, video.videoWidth, video.videoHeight);
           if (raw) handleScannedNewAsset(raw);
-        }, 300);
+        }, 280);
       } catch (err) {
-        msgEl.textContent = 'ไม่สามารถเปิดกล้องสดได้ (' + (err.message || 'Permission denied') + ') — กรุณากดปุ่ม "ถ่ายภาพ QR" เพื่อเปิดกล้องมือถือถ่ายรูปสแกน หรือใช้ปุ่มจำลองด้านล่าง';
+        stopAddCamera();
+        const needHttps = window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+        msgEl.textContent = needHttps
+          ? 'กล้องสดบนมือถือต้องเปิดผ่านลิงก์ https:// เท่านั้น — สามารถกดปุ่ม "ถ่ายภาพ QR" ด้านบนเพื่อใช้กล้องมือถือถ่ายรูปสแกนได้ทันทีครับ'
+          : ('ไม่สามารถเปิดกล้องสดได้ (' + (err.message || 'Permission denied') + ') — กรุณากดปุ่ม "ถ่ายภาพ QR" เพื่อเปิดกล้องมือถือถ่ายรูปสแกน');
         msgEl.classList.remove('hidden');
       }
     }
@@ -3734,6 +3916,66 @@
       showToast('ลบห้องประชุม ' + deletedCode + ' เรียบร้อยแล้ว');
     });
 
+    document.getElementById('btn-open-move-room').addEventListener('click', () => {
+      if (!state.selectedRoom || !state.rooms[state.selectedRoom]) {
+        showToast('กรุณาเลือก 2. ห้องประชุมย่อย ที่ต้องการย้ายก่อน');
+        return;
+      }
+      if (state.buildings.length < 2) {
+        showToast('กรุณาเพิ่มอาคารหลักอย่างน้อย 2 อาคารก่อนจึงจะย้ายห้องข้ามอาคารได้');
+        return;
+      }
+      const rCode = state.selectedRoom;
+      const rObj = state.rooms[rCode];
+      document.getElementById('move-room-info').innerHTML = `
+        <div class="font-bold text-slate-900">${rCode} - ${rObj.name}</div>
+        <div>อาคารปัจจุบัน: <span class="font-semibold text-orange-600">${rObj.building}</span> • ${rObj.floor || '-'}</div>
+      `;
+      const sel = document.getElementById('move-room-target-building');
+      sel.innerHTML = '';
+      state.buildings.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b + (b === rObj.building ? ' (อาคารปัจจุบัน)' : '');
+        sel.appendChild(opt);
+      });
+      const otherBldg = state.buildings.find(b => b !== rObj.building);
+      if (otherBldg) sel.value = otherBldg;
+      document.getElementById('move-room-modal').classList.remove('hidden');
+      lucide.createIcons();
+    });
+    document.getElementById('btn-close-move-room-modal').addEventListener('click', () => document.getElementById('move-room-modal').classList.add('hidden'));
+    document.getElementById('btn-cancel-move-room-modal').addEventListener('click', () => document.getElementById('move-room-modal').classList.add('hidden'));
+    document.getElementById('move-room-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const rCode = state.selectedRoom;
+      const rObj = state.rooms[rCode];
+      if (!rObj) return;
+      const targetBldg = document.getElementById('move-room-target-building').value;
+      if (!targetBldg || targetBldg === rObj.building) {
+        showToast('กรุณาเลือกอาคารหลักปลายทางที่แตกต่างจากเดิม');
+        return;
+      }
+      const oldBldg = rObj.building;
+      openActionConfirm({
+        title: 'ยืนยันการย้ายห้องประชุมข้ามอาคาร',
+        message: `ต้องการย้ายห้อง "${rCode} - ${rObj.name}" จาก "${oldBldg}" ไปยัง "${targetBldg}" ใช่หรือไม่?`,
+        confirmText: 'ยืนยันย้ายห้องประชุม',
+        onConfirm: () => {
+          rObj.building = targetBldg;
+          state.selectedBuilding = targetBldg;
+          state.selectedRoom = rCode;
+          refreshBuildingDropdowns();
+          refreshRoomDropdowns();
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          document.getElementById('move-room-modal').classList.add('hidden');
+          renderRoomsView();
+          if (state.activeTab === 'dashboard') renderDashboard();
+          showToast(`ย้ายห้อง ${rCode} ไปยัง ${targetBldg} เรียบร้อยแล้ว`);
+        }
+      });
+    });
+
 
     function refreshBuildingDropdowns() {
       const filterSel = document.getElementById('building-filter-select');
@@ -3959,10 +4201,98 @@
         state.users = parsed.users.map(u => (u.username === 'admin' && u.password === 'admin123') ? { ...u, password: '123456' } : u);
       }
       if (typeof parsed.showViewerOnLogin === 'boolean') state.showViewerOnLogin = parsed.showViewerOnLogin;
+      if (typeof restoreLoginSession === 'function' && !state.currentUser) restoreLoginSession();
       if (!state.rooms[state.selectedRoom]) {
         state.selectedRoom = Object.keys(state.rooms)[0] || '';
       }
       return true;
+    }
+
+    let remotePushTimer = null;
+    async function getActiveSyncConfig() {
+      let mode = 'custom';
+      let url = '';
+      let supaKey = '';
+      try {
+        mode = localStorage.getItem(DB_MODE_KEY) || 'custom';
+        url = (localStorage.getItem(API_URL_KEY) || '').trim().replace(/\/$/, '');
+        supaKey = (localStorage.getItem(SUPABASE_KEY_STORAGE) || '').trim();
+      } catch (_) {}
+      if (!url && window.location.protocol.startsWith('http')) {
+        try {
+          const hRes = await fetch(window.location.origin + '/api/v1/health', { cache: 'no-store' });
+          if (hRes.ok) {
+            url = window.location.origin + '/api/v1/sync';
+            mode = 'custom';
+            try {
+              localStorage.setItem(DB_MODE_KEY, mode);
+              localStorage.setItem(API_URL_KEY, url);
+            } catch (_) {}
+          }
+        } catch (_) {}
+      }
+      return { mode, url, supaKey };
+    }
+
+    async function autoPushToRemote(payload) {
+      if (!navigator.onLine) return;
+      const { mode, url, supaKey } = await getActiveSyncConfig();
+      if (!url) return;
+      try {
+        if (mode === 'supabase') {
+          if (!supaKey) return;
+          await fetch(`${url}/rest/v1/kmutt_inventory_state?on_conflict=id`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': supaKey,
+              'Authorization': `Bearer ${supaKey}`,
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({ id: 'main', payload, updated_at: new Date().toISOString() })
+          });
+        } else {
+          await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (_) {}
+    }
+
+    async function autoPullFromRemote() {
+      if (!navigator.onLine) return false;
+      const { mode, url, supaKey } = await getActiveSyncConfig();
+      if (!url) return false;
+      try {
+        let data = null;
+        if (mode === 'supabase') {
+          if (!supaKey) return false;
+          const res = await fetch(`${url}/rest/v1/kmutt_inventory_state?id=eq.main&select=payload`, {
+            headers: { 'apikey': supaKey, 'Authorization': `Bearer ${supaKey}` },
+            cache: 'no-store'
+          });
+          if (!res.ok) return false;
+          const rows = await res.json();
+          data = rows && rows[0] ? rows[0].payload : null;
+        } else {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) return false;
+          data = await res.json();
+        }
+        if (data && applyLoadedPayload(data)) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializablePayload())); } catch (_) {}
+          if (typeof applyHeadingsToUI === 'function') applyHeadingsToUI();
+          if (typeof applyViewerLoginVisibility === 'function') applyViewerLoginVisibility();
+          if (typeof refreshBuildingDropdowns === 'function') refreshBuildingDropdowns();
+          if (typeof refreshRoomDropdowns === 'function') refreshRoomDropdowns();
+          if (state.activeTab === 'dashboard') renderDashboard();
+          else if (state.activeTab === 'rooms') renderRoomsView();
+          return true;
+        }
+      } catch (_) {}
+      return false;
     }
 
     function saveStateToLocal() {
@@ -3974,6 +4304,8 @@
         const tx = db.transaction(IDB_STORE, 'readwrite');
         tx.objectStore(IDB_STORE).put(payload, 'main');
       }).catch(() => {});
+      clearTimeout(remotePushTimer);
+      remotePushTimer = setTimeout(() => autoPushToRemote(payload), 250);
     }
 
     function loadStateFromLocal() {
@@ -4341,17 +4673,6 @@
     document.getElementById('btn-reset-headings').addEventListener('click', () => {
       state.headings = { ...DEFAULT_HEADINGS };
       applyHeadingsToUI();
-      try {
-        const savedUser = localStorage.getItem(SESSION_KEY);
-        if (savedUser) {
-          const foundU = state.users.find(x => x.username === savedUser);
-          if (foundU) {
-            state.currentUser = foundU;
-            document.getElementById('login-screen').classList.add('hidden');
-            applyRolePermissions();
-          }
-        }
-      } catch (_) {}
       saveStateToLocal();
       document.getElementById('headings-modal').classList.add('hidden');
       showToast('คืนค่าชื่อหัวข้อหลักและหัวข้อย่อยเริ่มต้นแล้ว');
@@ -4453,6 +4774,7 @@
       toggleEl('btn-open-add-modal', lvl >= 2);
       toggleEl('btn-open-add-building', lvl >= 2);
       toggleEl('btn-open-add-room', lvl >= 2);
+      toggleEl('btn-open-move-room', lvl >= 2);
       toggleEl('btn-edit-headings', lvl >= 2);
       toggleEl('btn-edit-headings-inline', lvl >= 2);
       toggleEl('btn-save-data-sidebar', lvl >= 2);
@@ -4480,9 +4802,22 @@
       if (errEl) errEl.classList.add('hidden');
       state.currentUser = user;
       try { localStorage.setItem(SESSION_KEY, user.username); } catch (_) {}
+      try { sessionStorage.setItem(SESSION_KEY, user.username); } catch (_) {}
       document.getElementById('login-screen').classList.add('hidden');
       applyRolePermissions();
       showToast('ยินดีต้อนรับ ' + user.name + ' (' + roleLabel(user.roleLevel) + ')');
+      return true;
+    }
+
+    function restoreLoginSession() {
+      let savedUser = '';
+      try { savedUser = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || ''; } catch (_) {}
+      if (!savedUser) return false;
+      const foundU = state.users.find(x => x.username.toLowerCase() === savedUser.trim().toLowerCase());
+      if (!foundU) return false;
+      state.currentUser = foundU;
+      document.getElementById('login-screen').classList.add('hidden');
+      applyRolePermissions();
       return true;
     }
 
@@ -4557,14 +4892,21 @@
       });
     });
 
-    document.getElementById('btn-logout').addEventListener('click', () => {
+    function performSignOut() {
       state.currentUser = null;
       try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
       closeMobileSidebar();
       document.getElementById('login-form').reset();
       document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('register-form').classList.add('hidden');
+      document.getElementById('login-form').classList.remove('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
-    });
+      showToast('ออกจากระบบ (Sign Out) เรียบร้อยแล้ว');
+    }
+    document.getElementById('btn-logout').addEventListener('click', performSignOut);
+    const mobLogoutBtn = document.getElementById('btn-mobile-logout');
+    if (mobLogoutBtn) mobLogoutBtn.addEventListener('click', performSignOut);
 
     function applyViewerLoginVisibility() {
       const chk = document.getElementById('toggle-show-viewer-login');
@@ -4696,13 +5038,18 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadStateFromLocal();
-    applyViewerLoginVisibility();
+      restoreLoginSession();
+      applyViewerLoginVisibility();
       applyHeadingsToUI();
       updateOnlineIndicator();
       refreshBuildingDropdowns();
       refreshRoomDropdowns();
       renderDashboard();
       lucide.createIcons();
+      autoPullFromRemote();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') autoPullFromRemote();
+      });
     });
   </script>
 </body>
