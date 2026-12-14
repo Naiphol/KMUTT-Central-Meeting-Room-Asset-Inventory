@@ -73,7 +73,7 @@
       <form id="login-form" class="space-y-4">
         <div>
           <label for="login-username" class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้ใช้งาน (Username)</label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="เช่น admin, staff, viewer" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <input id="login-username" type="text" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้งานที่สมัครไว้" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
         </div>
         <div>
           <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
@@ -84,34 +84,43 @@
           <i data-lucide="log-in" class="w-4 h-4"></i>
           <span>เข้าสู่ระบบ</span>
         </button>
-      </form>
-
-      <div class="pt-4 border-t border-slate-100 space-y-2">
-        <p class="text-[11px] font-semibold text-slate-500 text-center">บัญชีทดสอบตามลำดับสิทธิ์ (คลิกเพื่อเข้าสู่ระบบทันที)</p>
-        <div class="grid grid-cols-1 gap-1.5">
-          <button type="button" data-demo-user="admin" data-demo-pass="admin123" class="demo-login-btn w-full px-3 py-2 rounded-xl border border-orange-200 bg-orange-50/70 hover:bg-orange-100 text-left flex items-center justify-between transition">
-            <div>
-              <div class="text-xs font-bold text-slate-900">ผู้ดูแลระบบ (admin / admin123)</div>
-              <div class="text-[10px] text-slate-600">จัดการสมาชิกและกำหนดสิทธิ์ • เพิ่ม/แก้ไข/ลบทั้งหมด</div>
-            </div>
-            <span class="px-2 py-0.5 rounded-full bg-orange-600 text-white text-[10px] font-bold">Admin</span>
-          </button>
-          <button type="button" data-demo-user="staff" data-demo-pass="staff123" class="demo-login-btn w-full px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100 text-left flex items-center justify-between transition">
-            <div>
-              <div class="text-xs font-bold text-slate-900">เจ้าหน้าที่ (staff / staff123)</div>
-              <div class="text-[10px] text-slate-600">เพิ่ม/แก้ไขข้อมูล สแกน ออกรายงาน (ห้ามลบห้อง/ตั้งสิทธิ์)</div>
-            </div>
-            <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">Editor</span>
-          </button>
-          <button type="button" id="demo-login-viewer" data-demo-user="viewer" data-demo-pass="viewer123" class="hidden demo-login-btn w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left flex items-center justify-between transition">
-            <div>
-              <div class="text-xs font-bold text-slate-900">ผู้ดูข้อมูล (viewer / viewer123)</div>
-              <div class="text-[10px] text-slate-600">ดูภาพรวม ข้อมูลรายห้อง และออกรายงาน PDF/CSV เท่านั้น</div>
-            </div>
-            <span class="px-2 py-0.5 rounded-full bg-slate-600 text-white text-[10px] font-bold">Viewer</span>
+        <div class="pt-3 border-t border-slate-100 space-y-2 text-center">
+          <p class="text-[11px] text-slate-500">ยังไม่มีบัญชีผู้ใช้งาน? ต้องสมัครสมาชิกก่อนจึงจะเข้าสู่ระบบได้</p>
+          <button type="button" id="btn-open-register" class="w-full py-2.5 rounded-xl border border-orange-200 bg-orange-50/70 text-orange-700 text-sm font-semibold hover:bg-orange-100 transition flex items-center justify-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>สมัครสมาชิก</span>
           </button>
         </div>
-      </div>
+      </form>
+
+      <form id="register-form" class="hidden space-y-3.5">
+        <div>
+          <label for="reg-name" class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ-นามสกุล (Display Name)</label>
+          <input id="reg-name" type="text" required placeholder="เช่น นายสมชาย ใจดี" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label for="reg-username" class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้ใช้งาน (Username)</label>
+          <input id="reg-username" type="text" required autocomplete="username" placeholder="ตั้งชื่อผู้ใช้งาน (ภาษาอังกฤษหรือตัวเลข)" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label for="reg-password" class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+          <input id="reg-password" type="password" required minlength="7" autocomplete="new-password" placeholder="มากกว่า 6 ตัวอักษร (อังกฤษ + ตัวเลข + อักขระพิเศษ)" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">ต้องยาวมากกว่า 6 ตัวอักษร มีตัวอักษรอังกฤษอย่างน้อย 1 ตัว ตัวเลข 1 ตัว อักขระพิเศษ 1 ตัว (ใช้ตัวอักษรไทยร่วมด้วยได้)</p>
+        </div>
+        <div>
+          <label for="reg-confirm-password" class="block text-xs font-semibold text-slate-700 mb-1">ยืนยันรหัสผ่าน</label>
+          <input id="reg-confirm-password" type="password" required minlength="7" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">สิทธิ์เริ่มต้นหลังสมัคร: <strong>ผู้ตรวจเยี่ยมชม / ผู้บริหาร</strong> (ผู้ดูแลระบบสามารถปรับเพิ่มสิทธิ์ให้ภายหลังได้)</p>
+        <p id="reg-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl kmutt-orange text-white text-sm font-semibold hover:opacity-90 transition shadow-md shadow-orange-500/20 flex items-center justify-center gap-2">
+          <i data-lucide="user-check" class="w-4 h-4"></i>
+          <span>ยืนยันสมัครสมาชิก</span>
+        </button>
+        <button type="button" id="btn-back-to-login" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">
+          กลับไปหน้าเข้าสู่ระบบ
+        </button>
+      </form>
     </div>
   </div>
 
@@ -372,6 +381,10 @@
             <button type="button" id="btn-open-add-building" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold flex items-center gap-1 transition">
               <i data-lucide="building" class="w-3.5 h-3.5"></i>
               <span>เพิ่มอาคาร</span>
+            </button>
+            <button type="button" id="btn-open-del-building" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold flex items-center gap-1 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>ลบอาคาร</span>
             </button>
             <button type="button" id="btn-open-add-room" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold flex items-center gap-1 transition">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -946,6 +959,40 @@
     </div>
   </div>
 
+  <!-- Modal: Confirm Delete Building -->
+  <div id="del-building-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-rose-600">ยืนยันการลบอาคาร</h3>
+        <button type="button" id="btn-close-del-building" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="del-building-desc" class="text-sm text-slate-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="btn-cancel-del-building" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">ยกเลิก</button>
+        <button type="button" id="btn-confirm-del-building" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition">ยืนยันลบอาคาร</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Universal Action Confirmation -->
+  <div id="action-confirm-modal" class="fixed inset-0 z-[110] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="action-confirm-title" class="text-base font-bold text-slate-900">ยืนยันการทำรายการ</h3>
+        <button type="button" id="btn-close-action-confirm" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="action-confirm-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="btn-cancel-action-confirm" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition">ยกเลิก</button>
+        <button type="button" id="btn-ok-action-confirm" class="px-4 py-2 rounded-xl kmutt-orange text-white text-sm font-semibold hover:opacity-90 transition">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden Offscreen PDF Print Surface -->
   <div id="pdf-render-root" style="position:fixed; left:-9999px; top:0; width:794px; background:#ffffff; padding:32px; color:#0f172a; font-family:'Noto Sans Thai','Inter',sans-serif;"></div>
 
@@ -1387,7 +1434,7 @@
       dashSelectedRoomByBldg: {},
       currentUser: null,
       users: [
-        { username: 'admin', password: 'admin123', name: 'ผู้ดูแลระบบ มจธ.', roleLevel: 3 },
+        { username: 'admin', password: '123456', name: 'ผู้ดูแลระบบ มจธ.', roleLevel: 3 },
         { username: 'staff', password: 'staff123', name: 'เจ้าหน้าที่โสตทัศนูปกรณ์', roleLevel: 2 },
         { username: 'viewer', password: 'viewer123', name: 'ผู้ตรวจเยี่ยมชม / ผู้บริหาร', roleLevel: 1 }
       ],
@@ -2431,6 +2478,32 @@
       showToast('ยกเลิกการแก้ไขข้อมูลแล้ว (คืนค่าเดิม)');
     });
 
+    let pendingConfirmAction = null;
+    function openActionConfirm({ title, message, confirmText = 'ยืนยัน', isDanger = false, onConfirm }) {
+      pendingConfirmAction = onConfirm;
+      const titleEl = document.getElementById('action-confirm-title');
+      const descEl = document.getElementById('action-confirm-desc');
+      const okBtn = document.getElementById('btn-ok-action-confirm');
+      titleEl.textContent = title || 'ยืนยันการทำรายการ';
+      titleEl.className = 'text-base font-bold ' + (isDanger ? 'text-rose-600' : 'text-slate-900');
+      descEl.textContent = message || 'ต้องการดำเนินการต่อหรือไม่?';
+      okBtn.textContent = confirmText;
+      okBtn.className = 'px-4 py-2 rounded-xl text-white text-sm font-semibold transition ' + (isDanger ? 'bg-rose-600 hover:bg-rose-700' : 'kmutt-orange hover:opacity-90');
+      document.getElementById('action-confirm-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeActionConfirm() {
+      pendingConfirmAction = null;
+      document.getElementById('action-confirm-modal').classList.add('hidden');
+    }
+    document.getElementById('btn-close-action-confirm').addEventListener('click', closeActionConfirm);
+    document.getElementById('btn-cancel-action-confirm').addEventListener('click', closeActionConfirm);
+    document.getElementById('btn-ok-action-confirm').addEventListener('click', () => {
+      const fn = pendingConfirmAction;
+      closeActionConfirm();
+      if (typeof fn === 'function') fn();
+    });
+
     document.getElementById('update-asset-form').addEventListener('submit', e => {
       e.preventDefault();
       const a = state.assets.find(x => x.id === state.scannedAssetId);
@@ -2442,18 +2515,26 @@
         showToast('ไม่สามารถบันทึกได้: เลขครุภัณฑ์ ' + nextAssetNo + ' ใช้งานอยู่ในห้อง ' + qrConflict.room + ' (' + qrConflict.id + ') แล้ว ไม่สามารถอยู่หลายห้องได้');
         return;
       }
-      a.room = nextRoom;
-      a.room_name = (state.rooms[a.room] && state.rooms[a.room].name) || a.room;
-      a.status = document.getElementById('edit-status').value;
-      a.asset_no = nextAssetNo;
-      a.sn = document.getElementById('edit-sn').value.trim();
-      a.model_year = document.getElementById('edit-modelyear').value.trim();
-      a.main_fixed_asset = document.getElementById('edit-mainasset').value.trim();
-      a.cost_center = document.getElementById('edit-costcenter').value.trim();
-      a.project = document.getElementById('edit-project').value.trim();
-      a.note = document.getElementById('edit-note').value.trim();
-      renderQRView();
-      showToast('บันทึกการอัปเดตข้อมูล ' + a.id + ' เรียบร้อยแล้ว');
+      openActionConfirm({
+        title: 'ยืนยันการแก้ไขข้อมูลครุภัณฑ์',
+        message: `ต้องการบันทึกการแก้ไขข้อมูล "${a.name}" (${a.id}) ใช่หรือไม่?`,
+        confirmText: 'ยืนยันบันทึก',
+        onConfirm: () => {
+          a.room = nextRoom;
+          a.room_name = (state.rooms[a.room] && state.rooms[a.room].name) || a.room;
+          a.status = document.getElementById('edit-status').value;
+          a.asset_no = nextAssetNo;
+          a.sn = document.getElementById('edit-sn').value.trim();
+          a.model_year = document.getElementById('edit-modelyear').value.trim();
+          a.main_fixed_asset = document.getElementById('edit-mainasset').value.trim();
+          a.cost_center = document.getElementById('edit-costcenter').value.trim();
+          a.project = document.getElementById('edit-project').value.trim();
+          a.note = document.getElementById('edit-note').value.trim();
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          renderQRView();
+          showToast('บันทึกการอัปเดตข้อมูล ' + a.id + ' เรียบร้อยแล้ว');
+        }
+      });
     });
 
     let dupConfirmedOnce = false;
@@ -2670,73 +2751,90 @@
         showToast('ไม่สามารถบันทึกได้: เลขครุภัณฑ์ ' + addAssetNoVal + ' ใช้งานอยู่ในห้อง ' + crossConflict.room + ' (' + crossConflict.id + ') แล้ว ไม่สามารถอยู่หลายห้องได้');
         return;
       }
+      const assetName = document.getElementById('add-name').value.trim();
       if (targetId) {
         const a = state.assets.find(x => x.id === targetId);
         if (!a) return;
-        a.room = room;
-        a.room_name = (state.rooms[room] && state.rooms[room].name) || room;
-        a.system = document.getElementById('add-system').value;
-        a.qty = document.getElementById('add-qty').value.trim() || '1 เครื่อง';
-        a.name = document.getElementById('add-name').value.trim();
-        a.brand = document.getElementById('add-brand').value.trim();
-        a.model = document.getElementById('add-model').value.trim();
-        a.asset_no = document.getElementById('add-assetno').value.trim();
-        a.sn = document.getElementById('add-sn').value.trim();
-        a.model_year = document.getElementById('add-modelyear').value.trim();
-        a.main_fixed_asset = document.getElementById('add-mainasset').value.trim();
-        a.cost_center = document.getElementById('add-costcenter').value.trim();
-        if (a.cost_center) a.owner = a.cost_center;
-        a.project = document.getElementById('add-project').value.trim();
-        a.status = document.getElementById('add-status').value;
-        a.note = document.getElementById('add-note').value.trim();
-        a.added_at = document.getElementById('add-date').value || a.added_at || '';
-        a.custom_fields = (state.editingCustomFields || []).filter(cf => cf.label && cf.label.trim()).map(cf => ({
-          label: cf.label.trim(),
-          value: (cf.value || '').trim()
-        }));
-        if (state.pendingAddPhotoUrl) a.photoUrl = state.pendingAddPhotoUrl;
-        if (typeof saveStateToLocal === 'function') saveStateToLocal();
-        state.selectedRoom = room;
-        document.getElementById('add-modal').classList.add('hidden');
-        e.target.reset();
-        renderRoomsView();
-        if (state.activeTab === 'dashboard') renderDashboard();
-        showToast('บันทึกการแก้ไขครุภัณฑ์ ' + a.id + ' เรียบร้อยแล้ว');
+        openActionConfirm({
+          title: 'ยืนยันการแก้ไขครุภัณฑ์',
+          message: `ต้องการบันทึกการแก้ไขข้อมูล "${assetName}" (${a.id}) ในห้อง ${room} ใช่หรือไม่?`,
+          confirmText: 'ยืนยันบันทึก',
+          onConfirm: () => {
+            a.room = room;
+            a.room_name = (state.rooms[room] && state.rooms[room].name) || room;
+            a.system = document.getElementById('add-system').value;
+            a.qty = document.getElementById('add-qty').value.trim() || '1 เครื่อง';
+            a.name = assetName;
+            a.brand = document.getElementById('add-brand').value.trim();
+            a.model = document.getElementById('add-model').value.trim();
+            a.asset_no = addAssetNoVal;
+            a.sn = document.getElementById('add-sn').value.trim();
+            a.model_year = document.getElementById('add-modelyear').value.trim();
+            a.main_fixed_asset = document.getElementById('add-mainasset').value.trim();
+            a.cost_center = document.getElementById('add-costcenter').value.trim();
+            if (a.cost_center) a.owner = a.cost_center;
+            a.project = document.getElementById('add-project').value.trim();
+            a.status = document.getElementById('add-status').value;
+            a.note = document.getElementById('add-note').value.trim();
+            a.added_at = document.getElementById('add-date').value || a.added_at || '';
+            a.custom_fields = (state.editingCustomFields || []).filter(cf => cf.label && cf.label.trim()).map(cf => ({
+              label: cf.label.trim(),
+              value: (cf.value || '').trim()
+            }));
+            if (state.pendingAddPhotoUrl) a.photoUrl = state.pendingAddPhotoUrl;
+            if (typeof saveStateToLocal === 'function') saveStateToLocal();
+            state.selectedBuilding = (state.rooms[room] && state.rooms[room].building) || state.selectedBuilding;
+            state.selectedRoom = room;
+            document.getElementById('add-modal').classList.add('hidden');
+            e.target.reset();
+            renderRoomsView();
+            if (state.activeTab === 'dashboard') renderDashboard();
+            showToast('บันทึกการแก้ไขครุภัณฑ์ ' + a.id + ' เรียบร้อยแล้ว');
+          }
+        });
         return;
       }
 
-      const newId = createAssetRecord(
-        room,
-        document.getElementById('add-system').value,
-        document.getElementById('add-name').value.trim(),
-        document.getElementById('add-brand').value.trim(),
-        document.getElementById('add-model').value.trim(),
-        document.getElementById('add-qty').value.trim() || '1 เครื่อง',
-        document.getElementById('add-assetno').value.trim(),
-        document.getElementById('add-sn').value.trim(),
-        document.getElementById('add-note').value.trim(),
-        document.getElementById('add-modelyear').value.trim(),
-        document.getElementById('add-costcenter').value.trim(),
-        document.getElementById('add-project').value.trim(),
-        document.getElementById('add-mainasset').value.trim(),
-        document.getElementById('add-date').value || todayISODate()
-      );
-      const created = state.assets.find(x => x.id === newId);
-      if (created) {
-        created.status = document.getElementById('add-status').value || 'พร้อมใช้งาน';
-        created.custom_fields = (state.editingCustomFields || []).filter(cf => cf.label && cf.label.trim()).map(cf => ({
-          label: cf.label.trim(),
-          value: (cf.value || '').trim()
-        }));
-      }
-      if (typeof saveStateToLocal === 'function') saveStateToLocal();
-      state.selectedRoom = room;
-      stopAddCamera();
-      document.getElementById('add-modal').classList.add('hidden');
-      e.target.reset();
-      renderRoomsView();
-      if (state.activeTab === 'dashboard') renderDashboard();
-      showToast('บันทึกเพิ่มครุภัณฑ์ ' + newId + ' เข้าห้อง ' + room + ' เรียบร้อยแล้ว');
+      openActionConfirm({
+        title: 'ยืนยันการเพิ่มครุภัณฑ์ใหม่',
+        message: `ต้องการเพิ่มครุภัณฑ์ "${assetName}" เข้าห้อง ${room} ใช่หรือไม่?`,
+        confirmText: 'ยืนยันเพิ่มข้อมูล',
+        onConfirm: () => {
+          const newId = createAssetRecord(
+            room,
+            document.getElementById('add-system').value,
+            assetName,
+            document.getElementById('add-brand').value.trim(),
+            document.getElementById('add-model').value.trim(),
+            document.getElementById('add-qty').value.trim() || '1 เครื่อง',
+            addAssetNoVal,
+            document.getElementById('add-sn').value.trim(),
+            document.getElementById('add-note').value.trim(),
+            document.getElementById('add-modelyear').value.trim(),
+            document.getElementById('add-costcenter').value.trim(),
+            document.getElementById('add-project').value.trim(),
+            document.getElementById('add-mainasset').value.trim(),
+            document.getElementById('add-date').value || todayISODate()
+          );
+          const created = state.assets.find(x => x.id === newId);
+          if (created) {
+            created.status = document.getElementById('add-status').value || 'พร้อมใช้งาน';
+            created.custom_fields = (state.editingCustomFields || []).filter(cf => cf.label && cf.label.trim()).map(cf => ({
+              label: cf.label.trim(),
+              value: (cf.value || '').trim()
+            }));
+          }
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          state.selectedBuilding = (state.rooms[room] && state.rooms[room].building) || state.selectedBuilding;
+          state.selectedRoom = room;
+          stopAddCamera();
+          document.getElementById('add-modal').classList.add('hidden');
+          e.target.reset();
+          renderRoomsView();
+          if (state.activeTab === 'dashboard') renderDashboard();
+          showToast('บันทึกเพิ่มครุภัณฑ์ ' + newId + ' เข้าห้อง ' + room + ' เรียบร้อยแล้ว');
+        }
+      });
     });
 
 
@@ -2808,10 +2906,19 @@
     document.getElementById('btn-modal-remove-photo').addEventListener('click', () => {
       const a = state.assets.find(x => x.id === state.photoModalAssetId);
       if (!a) return;
-      a.photoUrl = '';
-      openPhotoModal(a.id);
-      renderRoomsView();
-      showToast('ลบรูปถ่ายของ ' + a.id + ' แล้ว');
+      openActionConfirm({
+        title: 'ยืนยันการลบรูปถ่ายอุปกรณ์',
+        message: `ต้องการลบรูปถ่ายของ "${a.name}" (${a.id}) ใช่หรือไม่?`,
+        confirmText: 'ยืนยันลบรูป',
+        isDanger: true,
+        onConfirm: () => {
+          a.photoUrl = '';
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          openPhotoModal(a.id);
+          renderRoomsView();
+          showToast('ลบรูปถ่ายของ ' + a.id + ' แล้ว');
+        }
+      });
     });
 
     document.getElementById('add-photo-input').addEventListener('change', e => {
@@ -3475,11 +3582,21 @@
     });
     document.getElementById('btn-remove-room-photo').addEventListener('click', () => {
       if (!state.rooms[state.selectedRoom]) return;
-      delete state.rooms[state.selectedRoom].photoUrl;
-      openRoomPhotoModal();
-      renderRoomsView();
-      if (state.activeTab === 'dashboard') renderDashboard();
-      showToast('ลบรูปห้องประชุม ' + state.selectedRoom + ' แล้ว');
+      const rCode = state.selectedRoom;
+      openActionConfirm({
+        title: 'ยืนยันการลบรูปห้องประชุม',
+        message: `ต้องการลบรูปห้องประชุม ${rCode} ใช่หรือไม่?`,
+        confirmText: 'ยืนยันลบรูป',
+        isDanger: true,
+        onConfirm: () => {
+          delete state.rooms[rCode].photoUrl;
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          openRoomPhotoModal();
+          renderRoomsView();
+          if (state.activeTab === 'dashboard') renderDashboard();
+          showToast('ลบรูปห้องประชุม ' + rCode + ' แล้ว');
+        }
+      });
     });
 
     document.getElementById('btn-open-add-room').addEventListener('click', () => {
@@ -3501,17 +3618,27 @@
         showToast('รหัสห้องประชุม "' + code + '" มีอยู่ในระบบแล้ว');
         return;
       }
-      state.rooms[code] = { name, building, floor, photoUrl: pendingNewRoomPhotoUrl || '' };
-      pendingNewRoomPhotoUrl = '';
-      const newRoomPrev = document.getElementById('new-room-photo-preview');
-      if (newRoomPrev) { newRoomPrev.src = ''; newRoomPrev.classList.add('hidden'); }
-      state.selectedRoom = code;
-      refreshRoomDropdowns();
-      document.getElementById('add-room-modal').classList.add('hidden');
-      e.target.reset();
-      renderRoomsView();
-      if (state.activeTab === 'dashboard') renderDashboard();
-      showToast('เพิ่มห้องประชุม ' + code + ' เรียบร้อยแล้ว');
+      openActionConfirm({
+        title: 'ยืนยันการเพิ่มห้องประชุม',
+        message: `ต้องการเพิ่มห้องประชุม "${name}" (${code}) ใน${building} ใช่หรือไม่?`,
+        confirmText: 'ยืนยันเพิ่มห้อง',
+        onConfirm: () => {
+          state.rooms[code] = { name, building, floor, photoUrl: pendingNewRoomPhotoUrl || '' };
+          pendingNewRoomPhotoUrl = '';
+          const newRoomPrev = document.getElementById('new-room-photo-preview');
+          if (newRoomPrev) { newRoomPrev.src = ''; newRoomPrev.classList.add('hidden'); }
+          state.selectedBuilding = building;
+          state.selectedRoom = code;
+          refreshBuildingDropdowns();
+          refreshRoomDropdowns();
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          document.getElementById('add-room-modal').classList.add('hidden');
+          e.target.reset();
+          renderRoomsView();
+          if (state.activeTab === 'dashboard') renderDashboard();
+          showToast('เพิ่มห้องประชุม ' + code + ' เรียบร้อยแล้ว');
+        }
+      });
     });
 
     document.getElementById('btn-open-del-room').addEventListener('click', () => {
@@ -3603,13 +3730,57 @@
         showToast('อาคาร "' + bName + '" มีอยู่ในระบบแล้ว');
         return;
       }
-      state.buildings.push(bName);
-      state.selectedBuilding = bName;
+      openActionConfirm({
+        title: 'ยืนยันการเพิ่มอาคาร',
+        message: `ต้องการเพิ่มอาคาร "${bName}" เข้าสู่ระบบใช่หรือไม่?`,
+        confirmText: 'ยืนยันเพิ่มอาคาร',
+        onConfirm: () => {
+          state.buildings.push(bName);
+          state.selectedBuilding = bName;
+          state.selectedRoom = '';
+          refreshBuildingDropdowns();
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          document.getElementById('add-building-modal').classList.add('hidden');
+          e.target.reset();
+          renderRoomsView();
+          showToast('เพิ่มอาคาร "' + bName + '" ลงในเมนูดรอปดาวน์แล้ว');
+        }
+      });
+    });
+
+    document.getElementById('btn-open-del-building').addEventListener('click', () => {
+      if (!state.selectedBuilding || !state.buildings.includes(state.selectedBuilding)) {
+        showToast('กรุณาเลือกอาคารหลักที่ต้องการลบก่อน');
+        return;
+      }
+      if (state.buildings.length <= 1) {
+        showToast('ต้องมีอาคารอย่างน้อย 1 อาคารในระบบ');
+        return;
+      }
+      const bName = state.selectedBuilding;
+      const bRoomKeys = Object.keys(state.rooms).filter(k => state.rooms[k].building === bName);
+      const bAssetsCount = state.assets.filter(a => bRoomKeys.includes(a.room)).length;
+      document.getElementById('del-building-desc').textContent = `ต้องการลบอาคาร "${bName}" หรือไม่? ห้องประชุมย่อย (${bRoomKeys.length} ห้อง) และครุภัณฑ์ในอาคารนี้ (${bAssetsCount} รายการ) จะถูกลบออกด้วย`;
+      document.getElementById('del-building-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-del-building').addEventListener('click', () => document.getElementById('del-building-modal').classList.add('hidden'));
+    document.getElementById('btn-cancel-del-building').addEventListener('click', () => document.getElementById('del-building-modal').classList.add('hidden'));
+    document.getElementById('btn-confirm-del-building').addEventListener('click', () => {
+      const bName = state.selectedBuilding;
+      if (!bName || state.buildings.length <= 1) return;
+      const bRoomKeys = Object.keys(state.rooms).filter(k => state.rooms[k].building === bName);
+      bRoomKeys.forEach(k => delete state.rooms[k]);
+      state.assets = state.assets.filter(a => !bRoomKeys.includes(a.room));
+      state.buildings = state.buildings.filter(b => b !== bName);
+      state.selectedBuilding = '';
+      state.selectedRoom = '';
       refreshBuildingDropdowns();
-      document.getElementById('add-building-modal').classList.add('hidden');
-      e.target.reset();
+      refreshRoomDropdowns();
+      document.getElementById('del-building-modal').classList.add('hidden');
       renderRoomsView();
-      showToast('เพิ่มอาคาร "' + bName + '" ลงในเมนูดรอปดาวน์แล้ว');
+      if (state.activeTab === 'dashboard') renderDashboard();
+      if (typeof saveStateToLocal === 'function') saveStateToLocal();
+      showToast('ลบอาคาร "' + bName + '" เรียบร้อยแล้ว');
     });
 
 
@@ -3657,22 +3828,27 @@
         showToast('ไม่สามารถย้ายได้: เลขครุภัณฑ์ ' + a.asset_no + ' มีใช้งานอยู่ในห้อง ' + moveConflict.room + ' (' + moveConflict.id + ') แล้ว ไม่สามารถอยู่หลายห้องได้');
         return;
       }
-      a.room = toRoom;
-      a.room_name = (state.rooms[toRoom] && state.rooms[toRoom].name) || toRoom;
-      const transferLog = 'ย้ายจาก ' + fromRoom + (reason ? ' (' + reason + ')' : '');
-      a.note = a.note ? a.note + ' | ' + transferLog : transferLog;
+      openActionConfirm({
+        title: 'ยืนยันการย้ายห้องครุภัณฑ์',
+        message: `ต้องการย้าย "${a.name}" (${a.id}) จากห้อง ${fromRoom} ไปยังห้อง ${toRoom} ใช่หรือไม่?`,
+        confirmText: 'ยืนยันย้ายห้อง',
+        onConfirm: () => {
+          a.room = toRoom;
+          a.room_name = (state.rooms[toRoom] && state.rooms[toRoom].name) || toRoom;
+          const transferLog = 'ย้ายจาก ' + fromRoom + (reason ? ' (' + reason + ')' : '');
+          a.note = a.note ? a.note + ' | ' + transferLog : transferLog;
 
-      if (document.getElementById('chk-switch-to-target').checked) {
-        state.selectedBuilding = (state.rooms[toRoom] && state.rooms[toRoom].building) || '';
-        const bSel = document.getElementById('building-filter-select');
-        if (bSel) bSel.value = 'ALL';
-        state.selectedRoom = toRoom;
-      }
-
-      document.getElementById('move-asset-modal').classList.add('hidden');
-      renderRoomsView();
-      if (state.activeTab === 'dashboard') renderDashboard();
-      showToast('ย้าย ' + a.id + ' จาก ' + fromRoom + ' ไปยัง ' + toRoom + ' เรียบร้อยแล้ว');
+          if (document.getElementById('chk-switch-to-target').checked) {
+            state.selectedBuilding = (state.rooms[toRoom] && state.rooms[toRoom].building) || '';
+            state.selectedRoom = toRoom;
+          }
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          document.getElementById('move-asset-modal').classList.add('hidden');
+          renderRoomsView();
+          if (state.activeTab === 'dashboard') renderDashboard();
+          showToast('ย้าย ' + a.id + ' จาก ' + fromRoom + ' ไปยัง ' + toRoom + ' เรียบร้อยแล้ว');
+        }
+      });
     });
 
 
@@ -3714,7 +3890,9 @@
       state.rooms = parsed.rooms;
       state.assets = parsed.assets.map(a => ({ ...a, system: (a.system === 'ระบบภาพ' || a.system === 'ระบบเสียง') ? a.system : 'ระบบภาพ' }));
       if (parsed.headings && typeof parsed.headings === 'object') state.headings = { ...state.headings, ...parsed.headings };
-      if (Array.isArray(parsed.users) && parsed.users.length) state.users = parsed.users;
+      if (Array.isArray(parsed.users) && parsed.users.length) {
+        state.users = parsed.users.map(u => (u.username === 'admin' && u.password === 'admin123') ? { ...u, password: '123456' } : u);
+      }
       if (typeof parsed.showViewerOnLogin === 'boolean') state.showViewerOnLogin = parsed.showViewerOnLogin;
       if (!state.rooms[state.selectedRoom]) {
         state.selectedRoom = Object.keys(state.rooms)[0] || '';
@@ -4116,7 +4294,7 @@
 
     document.getElementById('headings-form').addEventListener('submit', e => {
       e.preventDefault();
-      state.headings = {
+      const nextHeadings = {
         appTitle: document.getElementById('inp-hd-app-title').value.trim() || DEFAULT_HEADINGS.appTitle,
         appSubtitle: document.getElementById('inp-hd-app-subtitle').value.trim(),
         navDashboard: document.getElementById('inp-nav-dashboard').value.trim() || DEFAULT_HEADINGS.navDashboard,
@@ -4133,10 +4311,18 @@
         qrDetailTitle: document.getElementById('inp-hd-qr-detail').value.trim() || DEFAULT_HEADINGS.qrDetailTitle,
         qrDetailSub: document.getElementById('inp-sub-qr-detail').value.trim()
       };
-      applyHeadingsToUI();
-      saveStateToLocal();
-      document.getElementById('headings-modal').classList.add('hidden');
-      showToast('บันทึกชื่อหัวข้อหลักและหัวข้อย่อยเรียบร้อยแล้ว');
+      openActionConfirm({
+        title: 'ยืนยันการแก้ไขหัวข้อระบบ',
+        message: 'ต้องการบันทึกการเปลี่ยนแปลงชื่อหัวข้อหลักและหัวข้อย่อยทั้งหมดใช่หรือไม่?',
+        confirmText: 'ยืนยันบันทึก',
+        onConfirm: () => {
+          state.headings = nextHeadings;
+          applyHeadingsToUI();
+          saveStateToLocal();
+          document.getElementById('headings-modal').classList.add('hidden');
+          showToast('บันทึกชื่อหัวข้อหลักและหัวข้อย่อยเรียบร้อยแล้ว');
+        }
+      });
     });
 
     // Initial Render
@@ -4196,6 +4382,7 @@
 
       toggleEl('btn-manage-users', lvl >= 3);
       toggleEl('btn-open-del-room', lvl >= 3);
+      toggleEl('btn-open-del-building', lvl >= 3);
       toggleEl('btn-sidebar-add-asset', lvl >= 2);
       toggleEl('btn-open-add-modal', lvl >= 2);
       toggleEl('btn-open-add-building', lvl >= 2);
@@ -4219,7 +4406,7 @@
       const errEl = document.getElementById('login-error');
       if (!user) {
         if (errEl) {
-          errEl.textContent = 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+          errEl.textContent = 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง หรือยังไม่ได้สมัครสมาชิก กรุณาตรวจสอบหรือสมัครสมาชิกก่อนเข้าใช้งาน';
           errEl.classList.remove('hidden');
         }
         return false;
@@ -4241,11 +4428,66 @@
       );
     });
 
-    document.querySelectorAll('.demo-login-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById('login-username').value = btn.dataset.demoUser;
-        document.getElementById('login-password').value = btn.dataset.demoPass;
-        performLogin(btn.dataset.demoUser, btn.dataset.demoPass);
+    document.getElementById('btn-open-register').addEventListener('click', () => {
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+      document.getElementById('register-form').classList.remove('hidden');
+      lucide.createIcons();
+    });
+    document.getElementById('btn-back-to-login').addEventListener('click', () => {
+      document.getElementById('register-form').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+      document.getElementById('login-form').classList.remove('hidden');
+      lucide.createIcons();
+    });
+    function validatePasswordPolicy(pwd) {
+      if (!pwd || pwd.length <= 6) {
+        return 'รหัสผ่านต้องมีความยาวมากกว่า 6 ตัวอักษร (อย่างน้อย 7 ตัวอักษร)';
+      }
+      if (!/[A-Za-z]/.test(pwd)) {
+        return 'รหัสผ่านต้องประกอบด้วยตัวอักษรภาษาอังกฤษอย่างน้อย 1 ตัว';
+      }
+      if (!/[0-9]/.test(pwd)) {
+        return 'รหัสผ่านต้องประกอบด้วยตัวเลขอย่างน้อย 1 ตัว';
+      }
+      if (!/[^A-Za-z0-9\u0E00-\u0E7F\s]/.test(pwd)) {
+        return 'รหัสผ่านต้องประกอบด้วยอักขระพิเศษอย่างน้อย 1 ตัว (เช่น !@#$%^&*_)';
+      }
+      return '';
+    }
+
+    document.getElementById('register-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const dname = document.getElementById('reg-name').value.trim();
+      const uname = document.getElementById('reg-username').value.trim();
+      const pwd = document.getElementById('reg-password').value;
+      const cpwd = document.getElementById('reg-confirm-password').value;
+      const errEl = document.getElementById('reg-error');
+      const showRegErr = msg => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+
+      if (!dname || !uname || !pwd) return showRegErr('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+      const pwdErr = validatePasswordPolicy(pwd);
+      if (pwdErr) return showRegErr(pwdErr);
+      if (pwd !== cpwd) return showRegErr('รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน');
+      if (state.users.some(x => x.username.toLowerCase() === uname.toLowerCase())) {
+        return showRegErr('ชื่อผู้ใช้งาน "' + uname + '" มีอยู่ในระบบแล้ว กรุณาใช้ชื่ออื่น');
+      }
+      errEl.classList.add('hidden');
+      openActionConfirm({
+        title: 'ยืนยันการสมัครสมาชิก',
+        message: `ต้องการสมัครสมาชิกชื่อ "${dname}" (${uname}) เพื่อเข้าใช้งานระบบใช่หรือไม่?`,
+        confirmText: 'ยืนยันสมัครสมาชิก',
+        onConfirm: () => {
+          state.users.push({ username: uname, password: pwd, name: dname, roleLevel: 1 });
+          if (typeof saveStateToLocal === 'function') saveStateToLocal();
+          document.getElementById('register-form').reset();
+          document.getElementById('register-form').classList.add('hidden');
+          document.getElementById('login-form').classList.remove('hidden');
+          document.getElementById('login-username').value = uname;
+          document.getElementById('login-password').value = '';
+          showToast('สมัครสมาชิก "' + dname + '" สำเร็จ กรุณาเข้าสู่ระบบ');
+        }
       });
     });
 
@@ -4259,8 +4501,6 @@
     });
 
     function applyViewerLoginVisibility() {
-      const btn = document.getElementById('demo-login-viewer');
-      if (btn) btn.classList.toggle('hidden', !state.showViewerOnLogin);
       const chk = document.getElementById('toggle-show-viewer-login');
       if (chk) chk.checked = Boolean(state.showViewerOnLogin);
       const txt = document.getElementById('toggle-viewer-status-text');
@@ -4345,10 +4585,18 @@
       const targetUser = state.users[idx];
       if (!targetUser) return;
       if (state.currentUser && state.currentUser.username === targetUser.username) return;
-      state.users.splice(idx, 1);
-      saveStateToLocal();
-      renderUsersModal();
-      showToast('ลบสมาชิก ' + targetUser.name + ' เรียบร้อยแล้ว');
+      openActionConfirm({
+        title: 'ยืนยันการลบผู้ใช้งาน',
+        message: `ต้องการลบสมาชิก "${targetUser.name}" (${targetUser.username}) ออกจากระบบใช่หรือไม่?`,
+        confirmText: 'ยืนยันลบสมาชิก',
+        isDanger: true,
+        onConfirm: () => {
+          state.users.splice(idx, 1);
+          saveStateToLocal();
+          renderUsersModal();
+          showToast('ลบสมาชิก ' + targetUser.name + ' เรียบร้อยแล้ว');
+        }
+      });
     });
 
     document.getElementById('add-user-form').addEventListener('submit', e => {
@@ -4361,11 +4609,23 @@
         showToast('ชื่อผู้ใช้งาน "' + uname + '" มีอยู่ในระบบแล้ว');
         return;
       }
-      state.users.push({ username: uname, password: pwd, name: dname, roleLevel: lvl });
-      saveStateToLocal();
-      e.target.reset();
-      renderUsersModal();
-      showToast('เพิ่มสมาชิก ' + dname + ' (' + roleLabel(lvl) + ') เรียบร้อยแล้ว');
+      const pwdErr = validatePasswordPolicy(pwd);
+      if (pwdErr) {
+        showToast(pwdErr);
+        return;
+      }
+      openActionConfirm({
+        title: 'ยืนยันการเพิ่มผู้ใช้งาน',
+        message: `ต้องการเพิ่มสมาชิก "${dname}" (${uname}) สิทธิ์ ${roleLabel(lvl)} ใช่หรือไม่?`,
+        confirmText: 'ยืนยันเพิ่มสมาชิก',
+        onConfirm: () => {
+          state.users.push({ username: uname, password: pwd, name: dname, roleLevel: lvl });
+          saveStateToLocal();
+          e.target.reset();
+          renderUsersModal();
+          showToast('เพิ่มสมาชิก ' + dname + ' (' + roleLabel(lvl) + ') เรียบร้อยแล้ว');
+        }
+      });
     });
 
     window.addEventListener('DOMContentLoaded', () => {
