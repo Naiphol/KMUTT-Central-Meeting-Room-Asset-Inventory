@@ -4234,6 +4234,14 @@
       return { mode, url, supaKey };
     }
 
+    function buildSupabaseHeaders(supaKey, extra = {}) {
+      const h = { 'apikey': supaKey, ...extra };
+      if (supaKey && supaKey.trim().startsWith('eyJ')) {
+        h['Authorization'] = `Bearer ${supaKey.trim()}`;
+      }
+      return h;
+    }
+
     async function autoPushToRemote(payload) {
       if (!navigator.onLine) return;
       const { mode, url, supaKey } = await getActiveSyncConfig();
@@ -4243,12 +4251,10 @@
           if (!supaKey) return;
           await fetch(`${url}/rest/v1/kmutt_inventory_state?on_conflict=id`, {
             method: 'POST',
-            headers: {
+            headers: buildSupabaseHeaders(supaKey, {
               'Content-Type': 'application/json',
-              'apikey': supaKey,
-              'Authorization': `Bearer ${supaKey}`,
               'Prefer': 'resolution=merge-duplicates'
-            },
+            }),
             body: JSON.stringify({ id: 'main', payload, updated_at: new Date().toISOString() })
           });
         } else {
@@ -4270,7 +4276,7 @@
         if (mode === 'supabase') {
           if (!supaKey) return false;
           const res = await fetch(`${url}/rest/v1/kmutt_inventory_state?id=eq.main&select=payload`, {
-            headers: { 'apikey': supaKey, 'Authorization': `Bearer ${supaKey}` },
+            headers: buildSupabaseHeaders(supaKey),
             cache: 'no-store'
           });
           if (!res.ok) return false;
@@ -4486,12 +4492,10 @@
           if (!supaKey) { showToast('กรุณากรอก Supabase Anon Key'); return; }
           const res = await fetch(`${url}/rest/v1/kmutt_inventory_state?on_conflict=id`, {
             method: 'POST',
-            headers: {
+            headers: buildSupabaseHeaders(supaKey, {
               'Content-Type': 'application/json',
-              'apikey': supaKey,
-              'Authorization': `Bearer ${supaKey}`,
               'Prefer': 'resolution=merge-duplicates'
-            },
+            }),
             body: JSON.stringify({ id: 'main', payload, updated_at: new Date().toISOString() })
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -4520,7 +4524,7 @@
         if (mode === 'supabase') {
           if (!supaKey) { showToast('กรุณากรอก Supabase Anon Key'); return; }
           const res = await fetch(`${url}/rest/v1/kmutt_inventory_state?id=eq.main&select=payload`, {
-            headers: { 'apikey': supaKey, 'Authorization': `Bearer ${supaKey}` }
+            headers: buildSupabaseHeaders(supaKey)
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const rows = await res.json();
