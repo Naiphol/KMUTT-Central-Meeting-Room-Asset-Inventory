@@ -1,0 +1,9 @@
+{
+  "name": "kmutt-meeting-assets-fullstack",
+  "version": "1.0.2",
+  "description": "KMUTT Central Meeting Room Asset Inventory (Zero-Dependency Node.js + SQLite Server)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
