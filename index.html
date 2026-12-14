@@ -18,6 +18,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -396,6 +397,10 @@
             </button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-open-scan-add-modal" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium hover:bg-slate-800 transition flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="scan-line" class="w-4 h-4 text-orange-400"></i>
+              <span>สแกนกล้องเพิ่มครุภัณฑ์</span>
+            </button>
             <button type="button" id="btn-open-add-modal" class="px-3.5 py-2 rounded-xl kmutt-orange text-white text-xs sm:text-sm font-medium hover:opacity-90 transition flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
               <span>เพิ่มครุภัณฑ์เข้าห้องนี้</span>
@@ -477,23 +482,7 @@
           </select>
         </div>
 
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="min-w-full divide-y divide-slate-200 text-sm">
-            <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
-              <tr>
-                <th class="px-3 py-3 text-left font-semibold w-14">รูป</th>
-                <th class="px-3 py-3 text-left font-semibold">Asset name (ชื่อครุภัณฑ์)</th>
-                <th class="px-3 py-3 text-left font-semibold">Make / Model / Year / S/N</th>
-                <th class="px-3 py-3 text-left font-semibold">CostCenter (หน่วยงาน)</th>
-                <th class="px-3 py-3 text-left font-semibold">Project (โครงการ)</th>
-                <th class="px-3 py-3 text-left font-semibold">Main fixed asset (รายการครุภัณฑ์ตัวหลัก)</th>
-                <th class="px-3 py-3 text-left font-semibold">สถานะ</th>
-                <th class="px-3 py-3 text-right font-semibold">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="assets-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
-          </table>
-        </div>
+        <div id="assets-tbody" class="space-y-4"></div>
       </div>
     </section>
 
@@ -681,10 +670,14 @@
           </label>
         </div>
 
-        <div id="add-camera-box" class="hidden relative rounded-xl overflow-hidden bg-slate-900 h-40 flex items-center justify-center">
-          <video id="add-camera-video" class="w-full h-full object-cover" autoplay playsinline muted></video>
-          <div class="absolute inset-3 border-2 border-dashed border-orange-400/80 rounded-lg pointer-events-none"></div>
-          <span id="add-camera-status" class="absolute bottom-2 left-2 right-2 text-center text-[11px] text-white bg-slate-900/75 px-2 py-0.5 rounded">กำลังส่องหา QR / Barcode...</span>
+        <div id="add-camera-box" class="hidden relative rounded-xl overflow-hidden bg-slate-900 h-52 sm:h-48 flex items-center justify-center">
+          <video id="add-camera-video" class="w-full h-full object-cover" autoplay playsinline webkit-playsinline muted></video>
+          <div class="absolute inset-4 border-2 border-dashed border-orange-400/90 rounded-xl pointer-events-none"></div>
+          <button type="button" id="btn-switch-add-camera" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-medium hover:bg-slate-800 border border-white/20 flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+            <span>สลับกล้อง</span>
+          </button>
+          <span id="add-camera-status" class="absolute bottom-2 left-2 right-2 text-center text-[11px] text-white bg-slate-900/80 px-2 py-1 rounded-lg">กำลังส่องหา QR / Barcode...</span>
         </div>
         <p id="add-camera-msg" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5"></p>
 
@@ -1729,7 +1722,7 @@
         document.getElementById('room-count-badge').textContent = '0 รายการ';
         document.getElementById('selected-room-photo-img').classList.add('hidden');
         document.getElementById('selected-room-photo-placeholder').classList.remove('hidden');
-        document.getElementById('assets-tbody').innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">กรุณาเลือกอาคารหลักด้านบนเพื่อดูห้องประชุมย่อยและรายการครุภัณฑ์</td></tr>';
+        document.getElementById('assets-tbody').innerHTML = '<div class="px-4 py-10 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">กรุณาเลือกอาคารหลักด้านบนเพื่อดูห้องประชุมย่อยและรายการครุภัณฑ์</div>';
         lucide.createIcons();
         return;
       }
@@ -1748,7 +1741,7 @@
         document.getElementById('room-count-badge').textContent = '0 รายการ';
         document.getElementById('selected-room-photo-img').classList.add('hidden');
         document.getElementById('selected-room-photo-placeholder').classList.remove('hidden');
-        document.getElementById('assets-tbody').innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">ยังไม่มีห้องประชุมในอาคารนี้</td></tr>';
+        document.getElementById('assets-tbody').innerHTML = '<div class="px-4 py-10 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">ยังไม่มีห้องประชุมในอาคารนี้</div>';
         lucide.createIcons();
         return;
       }
@@ -1772,7 +1765,7 @@
         rPh.classList.remove('hidden');
         rBtn.classList.add('border-dashed', 'border-slate-300');
         rBtn.classList.remove('border-solid', 'border-slate-200', 'shadow-sm');
-        document.getElementById('assets-tbody').innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">กรุณาเลือกห้องประชุมย่อยด้านบนเพื่อแสดงรายการครุภัณฑ์</td></tr>';
+        document.getElementById('assets-tbody').innerHTML = '<div class="px-4 py-10 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">กรุณาเลือกห้องประชุมย่อยด้านบนเพื่อแสดงรายการครุภัณฑ์</div>';
         lucide.createIcons();
         return;
       }
@@ -1812,44 +1805,91 @@
         return true;
       });
 
-      document.getElementById('room-count-badge').textContent = filtered.length + ' รายการ';
+      const visualAssets = filtered.filter(a => a.system === 'ระบบภาพ');
+      const audioAssets = filtered.filter(a => a.system === 'ระบบเสียง');
+      document.getElementById('room-count-badge').textContent = `${filtered.length} รายการ (ภาพ ${visualAssets.length} • เสียง ${audioAssets.length})`;
+
+      const renderAssetCard = a => `
+        <div data-asset-id="${a.id}" class="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-orange-300 hover:shadow-md transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div class="flex items-start gap-3.5 min-w-0 flex-1">
+            ${a.photoUrl
+              ? `<button type="button" data-photo-id="${a.id}" class="btn-asset-photo w-16 h-16 rounded-xl overflow-hidden border border-slate-200 shrink-0 shadow-sm hover:opacity-90 transition" title="ดู/เปลี่ยนรูปอุปกรณ์"><img src="${a.photoUrl}" alt="${a.name}" class="w-full h-full object-cover" /></button>`
+              : `<button type="button" data-photo-id="${a.id}" class="btn-asset-photo w-16 h-16 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-orange-50 hover:border-orange-300 text-slate-400 hover:text-orange-600 flex flex-col items-center justify-center shrink-0 transition" title="เพิ่มรูปอุปกรณ์"><i data-lucide="camera" class="w-5 h-5"></i><span class="text-[10px] mt-0.5 font-medium">เพิ่มรูป</span></button>`
+            }
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${a.name}</h4>
+                ${statusBadge(a.status)}
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${a.qty || '1 เครื่อง'}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+                <span class="font-mono text-[11px] text-slate-400">${a.id}</span>
+                <span><strong class="font-medium text-slate-700">ยี่ห้อ/รุ่น:</strong> ${a.brand || '-'} ${a.model || ''}</span>
+                ${a.asset_no ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 border border-orange-100">เลขครุภัณฑ์: ${a.asset_no}</span>` : ''}
+                ${a.sn ? `<span class="font-mono text-[11px] text-slate-500">S/N: ${a.sn}</span>` : ''}
+                ${a.model_year && a.model_year !== '-' ? `<span class="text-[11px] text-slate-500">ปีรุ่น: ${a.model_year}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+                ${(a.cost_center || a.owner) ? `<span>หน่วยงาน: <span class="text-slate-700 font-medium">${a.cost_center || a.owner}</span></span>` : ''}
+                ${a.project && a.project !== '-' ? `<span>โครงการ: <span class="text-slate-700">${a.project}</span></span>` : ''}
+                ${a.main_fixed_asset && a.main_fixed_asset !== '-' ? `<span>ครุภัณฑ์หลัก: <span class="text-slate-700">${a.main_fixed_asset}</span></span>` : ''}
+                ${a.added_at ? `<span>วันที่เพิ่ม: ${formatThaiDate(a.added_at)}</span>` : ''}
+              </div>
+              ${a.note ? `<div class="text-[11px] text-amber-700 bg-amber-50/70 border border-amber-100 rounded-lg px-2.5 py-1 inline-block">${a.note}</div>` : ''}
+              ${(a.custom_fields && a.custom_fields.length > 0) ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${a.custom_fields.map(cf => `<span class="text-[11px] text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-lg px-2 py-0.5">${cf.label}: ${cf.value || '-'}</span>`).join('')}</div>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center sm:justify-end gap-1.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+            ${(state.currentUser && state.currentUser.roleLevel >= 2) ? `
+              <button type="button" data-move-id="${a.id}" class="btn-move-asset px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold transition">ย้ายห้อง</button>
+            ` : ''}
+            <button type="button" data-detail-id="${a.id}" class="btn-view-detail px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold transition">รายละเอียด</button>
+            <button type="button" data-qr-id="${a.id}" class="btn-view-qr px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">QR</button>
+            ${(state.currentUser && state.currentUser.roleLevel >= 2) ? `
+              <button type="button" data-edit-id="${a.id}" class="btn-go-edit px-2.5 py-1.5 rounded-xl bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-semibold transition">แก้ไข</button>
+            ` : ''}
+          </div>
+        </div>
+      `;
 
       const tbody = document.getElementById('assets-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">ไม่พบรายการครุภัณฑ์ที่ตรงกับเงื่อนไข</td></tr>';
+        tbody.innerHTML = '<div class="px-4 py-10 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">ไม่พบรายการครุภัณฑ์ที่ตรงกับเงื่อนไข</div>';
       } else {
-        tbody.innerHTML = filtered.map(a => `
-          <tr data-asset-id="${a.id}" class="hover:bg-orange-50/40 transition cursor-pointer">
-            <td class="px-4 py-3">
-              ${a.photoUrl
-                ? `<button type="button" data-photo-id="${a.id}" class="btn-asset-photo group relative w-11 h-11 rounded-lg overflow-hidden border border-slate-200 block" title="ดู/เปลี่ยนรูปอุปกรณ์"><img src="${a.photoUrl}" alt="${a.name}" class="w-full h-full object-cover" /></button>`
-                : `<button type="button" data-photo-id="${a.id}" class="btn-asset-photo w-11 h-11 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-orange-50 hover:border-orange-300 text-slate-400 hover:text-orange-600 flex flex-col items-center justify-center transition" title="เพิ่มรูปอุปกรณ์"><i data-lucide="camera" class="w-4 h-4"></i></button>`
-              }
-            </td>
-            <td class="px-3 py-3">
-              <div class="font-medium text-slate-900">${a.name}</div>
-              <div class="text-[11px] text-slate-400 font-mono">${a.id} • ${a.system} • ${a.qty}${a.added_at ? ` • วันที่เพิ่ม: ${formatThaiDate(a.added_at)}` : ''}</div>
-              ${a.asset_no ? `<div class="text-[11px] font-mono text-slate-500">เลขครุภัณฑ์: ${a.asset_no}</div>` : ''}
-              ${a.note ? `<div class="text-[11px] text-amber-600 mt-0.5">${a.note}</div>` : ''}
-              ${(a.custom_fields && a.custom_fields.length > 0) ? `<div class="flex flex-wrap gap-1 mt-1">${a.custom_fields.map(cf => `<span class="text-[11px] text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-md px-2 py-0.5">${cf.label}: ${cf.value || '-'}</span>`).join('')}</div>` : ''}
-            </td>
-            <td class="px-3 py-3 text-xs">
-              <div class="text-slate-800 font-medium">${a.brand || '-'} / ${a.model || '-'}</div>
-              <div class="text-[11px] text-slate-500 font-mono">ปีรุ่น: ${a.model_year || '-'} / S/N: ${a.sn || '-'}</div>
-            </td>
-            <td class="px-3 py-3 text-xs text-slate-700">${a.cost_center || a.owner || '-'}</td>
-            <td class="px-3 py-3 text-xs text-slate-700">${a.project || '-'}</td>
-            <td class="px-3 py-3 text-xs text-slate-700">${a.main_fixed_asset || '-'}</td>
-            <td class="px-3 py-3">${statusBadge(a.status)}</td>
-            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-              ${(state.currentUser && state.currentUser.roleLevel >= 2) ? `<button type="button" data-photo-id="${a.id}" class="btn-asset-photo px-2 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-medium">${a.photoUrl ? 'รูปถ่าย' : '+ รูป'}</button>
-              <button type="button" data-move-id="${a.id}" class="btn-move-asset px-2 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-medium">ย้ายห้อง</button>` : ''}
-              <button type="button" data-detail-id="${a.id}" class="btn-view-detail px-2 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-medium">รายละเอียด</button>
-              <button type="button" data-qr-id="${a.id}" class="btn-view-qr px-2 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-medium">QR</button>
-              ${(state.currentUser && state.currentUser.roleLevel >= 2) ? `<button type="button" data-edit-id="${a.id}" class="btn-go-edit px-2 py-1.5 rounded-lg bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-medium">แก้ไข</button>` : ''}
-            </td>
-          </tr>
-        `).join('');
+        const groups = [];
+        if (sysF === 'ALL' || sysF === 'ระบบภาพ') {
+          groups.push(`
+            <div class="rounded-2xl border border-indigo-200/80 overflow-hidden bg-indigo-50/20">
+              <div class="px-4 py-3 bg-gradient-to-r from-indigo-50 to-slate-50 border-b border-indigo-100 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-sm font-bold text-indigo-900">
+                  <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center"><i data-lucide="monitor-play" class="w-4 h-4"></i></span>
+                  <span>ระบบภาพ (Visual System)</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-semibold">${visualAssets.length} รายการ</span>
+              </div>
+              <div class="p-3 sm:p-4 space-y-2.5">
+                ${visualAssets.length > 0 ? visualAssets.map(renderAssetCard).join('') : '<div class="py-6 text-center text-xs text-slate-400">ไม่มีรายการครุภัณฑ์ในระบบภาพ</div>'}
+              </div>
+            </div>
+          `);
+        }
+        if (sysF === 'ALL' || sysF === 'ระบบเสียง') {
+          groups.push(`
+            <div class="rounded-2xl border border-emerald-200/80 overflow-hidden bg-emerald-50/20">
+              <div class="px-4 py-3 bg-gradient-to-r from-emerald-50 to-slate-50 border-b border-emerald-100 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-sm font-bold text-emerald-900">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="volume-2" class="w-4 h-4"></i></span>
+                  <span>ระบบเสียง (Audio System)</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold">${audioAssets.length} รายการ</span>
+              </div>
+              <div class="p-3 sm:p-4 space-y-2.5">
+                ${audioAssets.length > 0 ? audioAssets.map(renderAssetCard).join('') : '<div class="py-6 text-center text-xs text-slate-400">ไม่มีรายการครุภัณฑ์ในระบบเสียง</div>'}
+              </div>
+            </div>
+          `);
+        }
+        tbody.innerHTML = groups.join('');
       }
       lucide.createIcons();
     }
@@ -1975,32 +2015,35 @@
       const targetAssetNo = parsed.asset_no || '';
       const targetSn = parsed.sn || '';
 
+      const crossConflict = findCrossRoomAssetNoConflict(targetRoom, targetAssetNo, '');
+      if (crossConflict) {
+        stopAddCamera();
+        showToast('ไม่สามารถนำเข้าได้: เลขครุภัณฑ์ ' + targetAssetNo + ' ใช้งานอยู่ในห้อง ' + crossConflict.room + ' (' + crossConflict.id + ') แล้ว');
+        return;
+      }
       const scanDups = findDuplicateAssetsInRoom(targetRoom, targetName, targetAssetNo, targetSn, '');
       if (document.getElementById('chk-auto-import').checked && scanDups.length === 0) {
         stopAddCamera();
-        const addNameVal = document.getElementById('add-name').value.trim();
-      const addNoVal = document.getElementById('add-assetno').value.trim();
-      const addSnVal = document.getElementById('add-sn').value.trim();
-      if (!dupConfirmedOnce) {
-        const dups = findDuplicateAssetsInRoom(room, addNameVal, addNoVal, addSnVal, '');
-        if (dups.length > 0) {
-          showDuplicateWarning(room, dups);
-          showToast('พบรายการครุภัณฑ์ซ้ำในห้อง ' + room + ' กรุณายืนยันก่อนบันทึก');
-          return;
-        }
-      }
-      hideDuplicateWarning();
-
-      const newId = createAssetRecord(
-          targetRoom, targetSys, targetName, targetBrand, targetModel,
-          targetQty, targetAssetNo, targetSn, 'นำเข้าอัตโนมัติจากการสแกนกล้อง'
-        );
-        state.selectedRoom = targetRoom;
-        document.getElementById('add-modal').classList.add('hidden');
-        document.getElementById('add-asset-form').reset();
-        renderRoomsView();
-        if (state.activeTab === 'dashboard') renderDashboard();
-        showToast('สแกนและนำเข้า ' + newId + ' (' + targetName + ') เข้าห้อง ' + targetRoom + ' อัตโนมัติแล้ว');
+        hideDuplicateWarning();
+        openActionConfirm({
+          title: 'ยืนยันนำเข้าครุภัณฑ์จากการสแกน',
+          message: `สแกนพบ "${targetName}" (${targetAssetNo || targetSn || 'ไม่ระบุเลข'}) ต้องการเพิ่มเข้าห้อง ${targetRoom} ใช่หรือไม่?`,
+          confirmText: 'ยืนยันเพิ่มข้อมูล',
+          onConfirm: () => {
+            const newId = createAssetRecord(
+              targetRoom, targetSys, targetName, targetBrand, targetModel,
+              targetQty, targetAssetNo, targetSn, 'นำเข้าอัตโนมัติจากการสแกนกล้อง'
+            );
+            if (typeof saveStateToLocal === 'function') saveStateToLocal();
+            state.selectedBuilding = (state.rooms[targetRoom] && state.rooms[targetRoom].building) || state.selectedBuilding;
+            state.selectedRoom = targetRoom;
+            document.getElementById('add-modal').classList.add('hidden');
+            document.getElementById('add-asset-form').reset();
+            renderRoomsView();
+            if (state.activeTab === 'dashboard') renderDashboard();
+            showToast('สแกนและนำเข้า ' + newId + ' (' + targetName + ') เข้าห้อง ' + targetRoom + ' เรียบร้อยแล้ว');
+          }
+        });
       } else {
         document.getElementById('add-room').value = targetRoom;
         document.getElementById('add-system').value = targetSys;
@@ -2024,16 +2067,19 @@
     const scanCanvas = document.createElement('canvas');
     const scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
 
+    let zxingMultiReader = null;
+    let addCameraFacing = 'environment';
+
     async function decodeCodeFromSource(source, width, height) {
       if (!width || !height) return null;
       if ('BarcodeDetector' in window) {
         try {
-          const detector = new window.BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13', 'code_39'] });
+          const detector = new window.BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13', 'code_39', 'ean_8', 'upc_a'] });
           const codes = await detector.detect(source);
           if (codes && codes.length > 0 && codes[0].rawValue) return codes[0].rawValue;
         } catch (_) {}
       }
-      if (typeof window.jsQR === 'function' && scanCtx) {
+      if (scanCtx) {
         try {
           const maxDim = 960;
           const scale = Math.min(1, maxDim / Math.max(width, height));
@@ -2042,17 +2088,29 @@
           scanCanvas.width = w;
           scanCanvas.height = h;
           scanCtx.drawImage(source, 0, 0, w, h);
-          const imgData = scanCtx.getImageData(0, 0, w, h);
-          const qr = window.jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
-          if (qr && qr.data) return qr.data;
+          if (typeof window.jsQR === 'function') {
+            const imgData = scanCtx.getImageData(0, 0, w, h);
+            const qr = window.jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+            if (qr && qr.data) return qr.data;
+          }
+          if (window.ZXing && window.ZXing.BrowserMultiFormatReader) {
+            if (!zxingMultiReader) zxingMultiReader = new window.ZXing.BrowserMultiFormatReader();
+            try {
+              const res = zxingMultiReader.decodeFromCanvas ? zxingMultiReader.decodeFromCanvas(scanCanvas) : null;
+              if (res && res.getText) return res.getText();
+            } catch (_) {}
+          }
         } catch (_) {}
       }
       return null;
     }
 
-    async function getRearCameraStream() {
+    async function getRearCameraStream(facing = 'environment') {
       try {
-        return await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        return await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
       } catch (_) {
         return await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
       }
@@ -2084,7 +2142,7 @@
         return;
       }
       try {
-        addCameraStream = await getRearCameraStream();
+        addCameraStream = await getRearCameraStream(addCameraFacing);
         const video = document.getElementById('add-camera-video');
         video.srcObject = addCameraStream;
         await video.play().catch(() => {});
@@ -2705,6 +2763,13 @@
       }
     });
     document.getElementById('btn-start-add-camera').addEventListener('click', startAddCamera);
+    document.getElementById('btn-switch-add-camera').addEventListener('click', async () => {
+      addCameraFacing = addCameraFacing === 'environment' ? 'user' : 'environment';
+      stopAddCamera();
+      await startAddCamera();
+    });
+    const scanAddBtn = document.getElementById('btn-open-scan-add-modal');
+    if (scanAddBtn) scanAddBtn.addEventListener('click', () => openAddAssetModal(true));
     document.querySelectorAll('.sim-add-scan-btn').forEach(btn => {
       btn.addEventListener('click', () => handleScannedNewAsset(btn.dataset.simScan));
     });
@@ -4384,6 +4449,7 @@
       toggleEl('btn-open-del-room', lvl >= 3);
       toggleEl('btn-open-del-building', lvl >= 3);
       toggleEl('btn-sidebar-add-asset', lvl >= 2);
+      toggleEl('btn-open-scan-add-modal', lvl >= 2);
       toggleEl('btn-open-add-modal', lvl >= 2);
       toggleEl('btn-open-add-building', lvl >= 2);
       toggleEl('btn-open-add-room', lvl >= 2);
